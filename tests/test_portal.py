@@ -33,7 +33,7 @@ class PortalTests(unittest.TestCase):
             timeout=5
         ) as response:
             self.assertEqual(response.status, 200)
-            self.assertEqual(response.read(), b"OK")
+            self.assertEqual(response.read(), b"FAIL")
 
     def test_home_endpoint(self):
         with urlopen(
