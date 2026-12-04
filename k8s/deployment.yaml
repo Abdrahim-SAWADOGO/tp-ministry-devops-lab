@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: ministry-portal
-          image: ministry-portal:ci
+          image: ministry-portal:cr001-4ceee85
           imagePullPolicy: Never
           ports:
             - containerPort: 8000
