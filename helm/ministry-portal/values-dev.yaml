@@ -6,3 +6,5 @@ resources:
   limits:
     cpu: "250m"
     memory: "128Mi"
+image:
+  tag: "cr001-4ceee85"

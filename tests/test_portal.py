@@ -50,6 +50,17 @@ class PortalTests(unittest.TestCase):
             )
         self.assertEqual(context.exception.code, 404)
 
+    def test_home_banner_cr001(self):
+        """CR-001 : bannière bilingue encodée en UTF-8."""
+        with urlopen(
+            f"http://127.0.0.1:{self.port}/",
+            timeout=5
+        ) as response:
+            body = response.read().decode("utf-8")
+            self.assertIn("Ministry Administrative Services Portal", body)
+            self.assertIn("Portail des services administratifs du Ministère", body)
+            self.assertIn("charset=utf-8", response.headers.get("Content-Type", ""))
+
 
 if __name__ == "__main__":
     unittest.main()
